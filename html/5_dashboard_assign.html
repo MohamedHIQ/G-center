@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>توزيع الحسابات</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/5_dashboard_assign.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>G-CENTER</h2>
+        <a href="3_dashboard_map.html" class="nav-link" data-translate="mapCenter">خريطة المركز</a>
+        <a href="4_dashboard_pc.html" class="nav-link" data-translate="manageScreens">إدارة الشاشات</a>
+        <a href="5_dashboard_assign.html" class="nav-link active" data-translate="assignAccounts">توزيع الحسابات</a>
+        <a href="7_power_control.html" class="nav-link" data-translate="powerControlMenu">التحكم بالكهرباء</a>
+        <a href="6_settings.html" class="nav-link" data-translate="settingsMenu">الإعدادات</a>
+        <a href="2_main.html" class="nav-link" style="margin-top:auto; color:#ff2a2a" data-translate="backToMain">خروج للرئيسية</a>
+    </div>
+    <div class="content-area">
+        <h2 class="header-title" data-translate="assignTitle">توزيع الألعاب والحسابات</h2>
+        <div class="assign-container">
+            <div class="panel"><h3 data-translate="selectPC">1. اختر الحاسبة</h3><div id="pcSelectContainer"></div></div>
+            <div class="actions"><button id="assignBtn" class="btn-action" data-translate="assignBtn">>>> تخصيص >>></button></div>
+            <div class="panel"><h3 data-translate="selectGame">2. اختر اللعبة/الحساب</h3><div id="gameSelectContainer"></div></div>
+        </div>
+    </div>
+    <script src="../js/language.js"></script>
+    <script src="../js/5_dashboard_assign.js"></script>
+</body>
+</html>

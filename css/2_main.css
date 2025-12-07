@@ -1,0 +1,63 @@
+.main-container { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 40px 40px;
+    align-items: center;
+}
+.card { 
+    width: 100%; 
+    height: 240px; 
+    background: var(--bg-panel); 
+    border-radius: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    border: 2px solid #333; 
+    cursor: pointer; 
+    transition: 0.4s; 
+    position: relative; 
+    overflow: hidden;
+    text-align: center;
+}
+.card:hover { 
+    transform: translateY(-15px) scale(1.05); 
+    border-color: var(--primary); 
+    box-shadow: 0 0 40px rgba(0, 242, 255, 0.4); 
+}
+.card h3 { 
+    font-size: 1.5rem; 
+    z-index: 2; 
+    color: var(--text-main);
+    margin-top: 10px;
+}
+.card p {
+    z-index: 2;
+}
+.card .icon { 
+    font-size: 4rem; 
+    margin-bottom: 10px; 
+    color: var(--secondary); 
+    z-index: 2;
+    filter: drop-shadow(0 0 10px var(--secondary));
+    transition: 0.4s;
+}
+.card:hover .icon {
+    transform: scale(1.2) rotate(5deg);
+    color: var(--primary);
+}
+.card::before { 
+    content: ''; 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(112, 0, 255, 0.1)); 
+    top: 100%; 
+    transition: 0.5s; 
+}
+.card:hover::before { 
+    top: 0; 
+}

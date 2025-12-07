@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>التحكم بالشاشات</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/4_dashboard_pc.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>G-CENTER</h2>
+        <a href="3_dashboard_map.html" class="nav-link" data-translate="mapCenter">خريطة المركز</a>
+        <a href="4_dashboard_pc.html" class="nav-link active" data-translate="manageScreens">إدارة الشاشات</a>
+        <a href="5_dashboard_assign.html" class="nav-link" data-translate="assignAccounts">توزيع الحسابات</a>
+        <a href="7_power_control.html" class="nav-link" data-translate="powerControlMenu">التحكم بالكهرباء</a>
+        <a href="6_settings.html" class="nav-link" data-translate="settingsMenu">الإعدادات</a>
+        <a href="2_main.html" class="nav-link" style="margin-top:auto; color:#ff2a2a" data-translate="backToMain">خروج للرئيسية</a>
+    </div>
+    <div class="content-area">
+        <h2 class="header-title" data-translate="screensTitle">التحكم في طاقة الشاشات</h2>
+        
+        <!-- لوحة الإحصائيات -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label" data-translate="totalDevices">إجمالي الأجهزة:</span>
+                <span class="stat-value" id="total-devices">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label" data-translate="screensOn">الشاشات المفتوحة:</span>
+                <span class="stat-value" id="screens-on" style="color:#00ff62;">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label" data-translate="screensOff">الشاشات المطفأة:</span>
+                <span class="stat-value" id="screens-off" style="color:#ff2a2a;">0</span>
+            </div>
+        </div>
+        
+        <div id="pcPowerList" class="pc-list"></div>
+    </div>
+    <script src="../js/language.js"></script>
+    <script src="../js/4_dashboard_pc.js"></script>
+</body>
+</html>

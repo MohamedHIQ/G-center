@@ -1,0 +1,42 @@
+:root { 
+    --bg-dark: #0f0f13; 
+    --bg-panel: #1a1a24; 
+    --primary: #00f2ff; 
+    --secondary: #7000ff; 
+    --text-main: #ffffff; 
+    --text-muted: #a0a0a0; 
+    --danger: #ff2a2a; 
+    --success: #00ff62; 
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+* { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+body { background-color: var(--bg-dark); color: var(--text-main); font-family: var(--font-main); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; } 
+button { cursor: pointer; border: none; font-family: inherit; }
+.sidebar { position: fixed; left: 0; top: 0; height: 100vh; width: 250px; background: var(--bg-panel); border-right: 1px solid #333; padding: 20px; display: flex; flex-direction: column; z-index: 100; }
+.sidebar h2 { color: var(--primary); text-align: center; margin-bottom: 40px; text-shadow: 0 0 10px var(--primary); font-size: 1.5rem; }
+.nav-link { padding: 15px; margin-bottom: 10px; border-radius: 8px; transition: 0.3s; color: var(--text-muted); display: block; }
+.nav-link:hover, .nav-link.active { background: linear-gradient(90deg, var(--secondary), transparent); color: white; padding-left: 20px; }
+.content-area { margin-left: 250px; padding: 40px; min-height: 100vh; }
+.header-title { font-size: 2rem; margin-bottom: 30px; border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 10px; color: var(--primary); }
+::-webkit-scrollbar { width: 8px; } 
+::-webkit-scrollbar-track { background: var(--bg-dark); } 
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+/* Animations */
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+@keyframes popIn {
+    from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes popOut {
+    from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    to { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+}

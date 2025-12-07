@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>التحكم بالكهرباء - Game Center</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/7_power_control.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>G-CENTER</h2>
+        <a href="3_dashboard_map.html" class="nav-link" data-translate="mapCenter">خريطة المركز</a>
+        <a href="4_dashboard_pc.html" class="nav-link" data-translate="manageScreens">إدارة الشاشات</a>
+        <a href="5_dashboard_assign.html" class="nav-link" data-translate="assignAccounts">توزيع الحسابات</a>
+        <a href="7_power_control.html" class="nav-link active" data-translate="powerControlMenu">التحكم بالكهرباء</a>
+        <a href="6_settings.html" class="nav-link" data-translate="settingsMenu">الإعدادات</a>
+        <a href="2_main.html" class="nav-link" style="margin-top:auto; color:#ff2a2a" data-translate="backToMain">خروج للرئيسية</a>
+    </div>
+    <div class="content-area">
+        <h2 class="header-title" data-translate="powerTitle">خريطة المركز - التحكم بالكهرباء</h2>
+        <div class="floor-plan-container">
+            <div class="floor-plan">
+                <!-- متجر فكرز -->
+                <div class="zone zone-fakherz" data-zone="fakherz">
+                    <div class="zone-icon">🛒</div>
+                    <div class="zone-name">متجر فكرز</div>
+                    <div class="zone-status">
+                        <span class="status-indicator" id="fakherz-status"></span>
+                        <span class="status-text" id="fakherz-text">مفتوح</span>
+                    </div>
+                    <div class="power-control">
+                        <label class="power-switch">
+                            <input type="checkbox" id="fakherz-power" checked>
+                            <span class="slider-large"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PCs -->
+                <div class="zone zone-pcs" data-zone="pcs">
+                    <div class="zone-icon">💻</div>
+                    <div class="zone-name">PCs</div>
+                    <div class="zone-status">
+                        <span class="status-indicator" id="pcs-status"></span>
+                        <span class="status-text" id="pcs-text">مفتوح</span>
+                    </div>
+                    <div class="power-control">
+                        <label class="power-switch">
+                            <input type="checkbox" id="pcs-power" checked>
+                            <span class="slider-large"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Consoles -->
+                <div class="zone zone-consoles" data-zone="consoles">
+                    <div class="zone-icon">🎮</div>
+                    <div class="zone-name">Consoles</div>
+                    <div class="zone-status">
+                        <span class="status-indicator" id="consoles-status"></span>
+                        <span class="status-text" id="consoles-text">مفتوح</span>
+                    </div>
+                    <div class="power-control">
+                        <label class="power-switch">
+                            <input type="checkbox" id="consoles-power" checked>
+                            <span class="slider-large"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- بريالدو -->
+                <div class="zone zone-brialdo" data-zone="brialdo">
+                    <div class="zone-icon">🎯</div>
+                    <div class="zone-name">بريالدو</div>
+                    <div class="zone-status">
+                        <span class="status-indicator" id="brialdo-status"></span>
+                        <span class="status-text" id="brialdo-text">مفتوح</span>
+                    </div>
+                    <div class="power-control">
+                        <label class="power-switch">
+                            <input type="checkbox" id="brialdo-power" checked>
+                            <span class="slider-large"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- WC (جديد) -->
+                <div class="zone zone-wc" data-zone="wc">
+                    <div class="zone-icon">🚻</div>
+                    <div class="zone-name">WC</div>
+                    <div class="zone-status">
+                        <span class="status-indicator" id="wc-status"></span>
+                        <span class="status-text" id="wc-text">مفتوح</span>
+                    </div>
+                    <div class="power-control">
+                        <label class="power-switch">
+                            <input type="checkbox" id="wc-power" checked>
+                            <span class="slider-large"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- المطعم (كان WC) -->
+                <div class="zone zone-restaurant" data-zone="restaurant">
+                    <div class="zone-icon">🍽️</div>
+                    <div class="zone-name">المطعم</div>
+                    <div class="zone-status">
+                        <span class="status-indicator" id="restaurant-status"></span>
+                        <span class="status-text" id="restaurant-text">مفتوح</span>
+                    </div>
+                    <div class="power-control">
+                        <label class="power-switch">
+                            <input type="checkbox" id="restaurant-power" checked>
+                            <span class="slider-large"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة معلومات سريعة -->
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="info-label" data-translate="zonesOn">المناطق المفتوحة:</span>
+                <span class="info-value" id="zones-on">6</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label" data-translate="zonesOff">المناطق المغلقة:</span>
+                <span class="info-value" id="zones-off">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label" data-translate="totalPower">استهلاك الطاقة الإجمالي:</span>
+                <span class="info-value" id="total-power">100%</span>
+            </div>
+        </div>
+    </div>
+    <script src="../js/language.js"></script>
+    <script src="../js/7_power_control.js"></script>
+</body>
+</html>
+
